@@ -2,6 +2,7 @@
   "name": "pifometre",
   "version": "1.0.0",
   "description": "Chiffrage de tickets scrum à vue de nez, avec pierres et cœurs",
+  "license": "GPL-3.0-or-later",
   "type": "module",
   "main": "server.js",
   "scripts": { "start": "node server.js", "test": "node --test test/*.test.js" },

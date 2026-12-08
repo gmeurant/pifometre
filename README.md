@@ -110,3 +110,7 @@ mais il ne faut pas y coller de secrets.
 ```sh
 npm install && npm test
 ```
+
+## Licence
+
+GPL-3.0 : voir [`LICENSE`](LICENSE).
