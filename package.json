@@ -1,0 +1,10 @@
+{
+  "name": "pifometre",
+  "version": "1.0.0",
+  "description": "Chiffrage de tickets scrum à vue de nez, avec pierres et cœurs",
+  "type": "module",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=22" },
+  "dependencies": { "qrcode": "1.5.4", "ws": "8.23.1" }
+}

@@ -1,0 +1,13 @@
+# Déploiement sur Render (offre gratuite) : New → Blueprint → ce dépôt.
+services:
+  - type: web
+    name: pifometre
+    runtime: docker
+    plan: free
+    healthCheckPath: /sante
+    envVars:
+      # Render place un proxy devant l'appli : on lit l'adresse des visiteurs dans X-Forwarded-For.
+      - key: TRUST_PROXY
+        value: "1"
+      - key: MAX_CONNECTIONS_PER_IP
+        value: "60"

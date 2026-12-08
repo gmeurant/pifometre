@@ -1,0 +1,27 @@
+services:
+  pifometre:
+    build: .
+    image: local/pifometre
+    container_name: pifometre
+    restart: unless-stopped
+    ports:
+      - "8095:8080"
+    environment:
+      # Adresse publique (lien d'invitation, QR code, contrôle de l'origine des WebSockets).
+      # Vide : celle utilisée par le navigateur.
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      # Nombre de proxys de confiance devant l'appli (Traefik : 1), pour connaître l'adresse des visiteurs.
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      ROOM_TTL_HOURS: 72
+    volumes:
+      - ./data:/data
+    # Conteneur verrouillé : système de fichiers en lecture seule, aucun privilège, ressources bornées
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
